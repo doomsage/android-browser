@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF050505</color>
+    <color name="chrome">#FF080807</color>
+    <color name="surface">#FF0E0E0C</color>
+    <color name="surface_alt">#FF14140F</color>
+    <color name="stroke">#FF26241A</color>
+    <color name="gold">#FFD4AF37</color>
+    <color name="gold_dim">#FF8A6F22</color>
+    <color name="cream">#FFF8F8D4</color>
+    <color name="muted">#FF8A8474</color>
+    <color name="icon_bg">#FF050505</color>
+</resources>

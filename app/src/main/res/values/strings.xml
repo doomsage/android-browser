@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Browser</string>
+    <string name="wordmark">BROWSER</string>
+    <string name="home_title">Where to?</string>
+    <string name="speed_dial">SPEED DIAL</string>
+    <string name="home_hint">Type an address or a search below. Long-press any link to open it in a new tab.</string>
+    <string name="address_hint">Search or type a URL</string>
+    <string name="back">Back</string>
+    <string name="forward">Forward</string>
+    <string name="reload">Reload</string>
+    <string name="tabs">Tabs</string>
+    <string name="menu">Menu</string>
+    <string name="new_tab">New tab</string>
+</resources>
