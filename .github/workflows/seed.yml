@@ -1,0 +1,47 @@
+name: seed
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project
+        run: |
+          tar xzf 1-payload.tgz -C .
+          chmod +x gradlew
+          ls -la
+      - name: Regenerate block list
+        run: |
+          curl -sSL https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts -o /tmp/hosts.raw
+          mkdir -p app/src/main/assets
+          grep -vE '^[[:space:]]*#' /tmp/hosts.raw | awk '{print $2}' | tr 'A-Z' 'a-z' | grep -E '^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$' | grep -vE '^0\.0\.0\.0\.' | sort -u > app/src/main/assets/hosts.txt
+          wc -l app/src/main/assets/hosts.txt
+      - name: Generate icons
+        run: python3 tools/make_icons.py
+      - name: Commit project
+        run: |
+          git rm -q --ignore-unmatch .github/workflows/bootstrap.yml .github/workflows/seed.yml 1-payload.tgz 2-bootstrap.yml
+          git config user.name doomsage
+          git config user.email 209769614+doomsage@users.noreply.github.com
+          git add -A
+          git commit -m "Browser v1: WebView shell, tabs, speed dial, ad blocking, desktop mode"
+          git push origin HEAD:main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/browser-debug.apk
+          ls -lh dist
+          if gh release view v1.0 >/dev/null 2>&1; then gh release delete v1.0 --yes --cleanup-tag; fi
+          gh release create v1.0 dist/browser-debug.apk --title "Browser v1.0 (debug APK)" --notes "Installable debug build for Android 7.0 and newer. Sideload the APK on the phone."
